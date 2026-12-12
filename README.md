@@ -9,14 +9,14 @@ Not affiliated with the WorldBox developers or the NeoModLoader authors.
 
 ## 适合谁 / Who it is for
 
-用 AI 编程助手开发、修改、排查或准备发布 WorldBox 0.51 / NML 模组的作者。六个 skill 各自独立，可以只装其中一个。
-Mod authors who use an AI coding assistant to develop, change, debug, or prepare a release of a WorldBox 0.51 / NML mod. The six skills are independent; install only the ones you need.
+用 AI 编程助手开发、修改、排查或准备发布 WorldBox 0.51 / NML 模组的作者。十一个 skill 各自独立，可以只装其中一个。其中 `agent-rules-composer` 不绑定 WorldBox，用来整理助手的长期规矩。
+Mod authors who use an AI coding assistant to develop, change, debug, or prepare a release of a WorldBox 0.51 / NML mod. The eleven skills are independent; install only the ones you need. `agent-rules-composer` is not tied to WorldBox; it curates long-term assistant rules.
 
 ## 安装 / Install
 
-每个 skill 是一个文件夹，里面直接放着 `SKILL.md`。把整个仓库放进一个 skill 目录，不会装上六个 skill。装一个就复制那一个文件夹；全装就把下面六个文件夹分别复制到工具的 skills 目录。复制完成后新开一个会话。在支持该用法的工具里，也可以用 `/<skill 名称>` 调用。
+每个 skill 是一个文件夹，里面直接放着 `SKILL.md`。把整个仓库放进一个 skill 目录，不会装上十一个 skill。装一个就复制那一个文件夹；全装就把下面十一个文件夹分别复制到工具的 skills 目录。复制完成后新开一个会话。在支持该用法的工具里，也可以用 `/<skill 名称>` 调用。
 
-Each skill is a folder with `SKILL.md` directly inside it. Putting this whole repository into one skill directory does not install six skills. Copy one folder to install one skill, or copy each of the six folders to install them all. Start a new session after copying. In tools that support it, you can also invoke `/<skill-name>`.
+Each skill is a folder with `SKILL.md` directly inside it. Putting this whole repository into one skill directory does not install eleven skills. Copy one folder to install one skill, or copy each of the eleven folders to install them all. Start a new session after copying. In tools that support it, you can also invoke `/<skill-name>`.
 
 | 工具 / Tool | 项目级 / Project | 用户级 / User (Windows) | 用户级 / User (macOS, Linux) |
 | :--- | :--- | :--- | :--- |
@@ -36,12 +36,12 @@ mkdir -p ~/.claude/skills
 cp -R worldbox-skills/ilspy-worldbox ~/.claude/skills/
 ```
 
-安装全部六个，并把目标目录换成上表中你的工具对应的路径 / Install all six, using your tool's directory from the table instead of `~/.claude/skills` when needed:
+安装全部十一个，并把目标目录换成上表中你的工具对应的路径 / Install all eleven, using your tool's directory from the table instead of `~/.claude/skills` when needed:
 
 ```bash
 dest="${HOME}/.claude/skills"
 mkdir -p "${dest}"
-for name in worldbox-mod-engineering worldbox-autotest ilspy-worldbox worldbox-pixel-art worldbox-ui-design worldbox-property-testing
+for name in worldbox-mod-engineering worldbox-autotest ilspy-worldbox worldbox-pixel-art worldbox-ui-design worldbox-property-testing agent-rules-composer worldbox-ai-session-guard worldbox-lore-adaptation worldbox-game-design worldbox-test-scenarios
 do
   cp -R "worldbox-skills/${name}" "${dest}/"
 done
@@ -91,6 +91,31 @@ Layout and interaction rules for WorldBox 0.51 UGUI: unit windows, side docks, H
 用 [CsCheck](https://github.com/AnthonyLloyd/CsCheck) 为难以手测的纯逻辑写属性测试，例如数值钳制、布局数学和存读档状态机。失败输入会收缩，便于收成回归用例。测试不代替实机验收。
 Property-based tests with [CsCheck](https://github.com/AnthonyLloyd/CsCheck) for pure logic that is hard to hit by hand, such as numeric clamping, layout math, and save/load state machines. Failing inputs shrink so they can become regression cases. These tests do not replace in-game checks.
 
+### [agent-rules-composer](agent-rules-composer/)
+
+整理、放置并维护 AI 助手的长期规矩（`AGENTS.md`、`CLAUDE.md`、skill）。只保留跨会话仍有效的偏好，分层放在一处，先出建议稿，未经确认不改共享规矩文件。不绑定特定项目或工具。
+Curates, places, and maintains long-term assistant rules in `AGENTS.md`, `CLAUDE.md`, and skills. Keep only preferences that stay valid across sessions, write each rule in one place, and draft first. Not tied to a specific project or tool.
+
+### [worldbox-ai-session-guard](worldbox-ai-session-guard/)
+
+用 AI 编程助手开发或审查 WorldBox / NML 模组时，先认活仓库、当前项目、参考包的授权边界和脚本来源，避免走错目录、混用项目、越权复用参考包，或把编译通过写成完成。完成情况按证据类型来写。
+When developing or reviewing WorldBox / NML mods with an AI coding assistant, identify the live source tree, the current project, the license boundary of reference mods, and where scripts come from. This is meant to avoid the wrong folder, mixed projects, unauthorized reuse, or calling a build done. Completion is reported by evidence type.
+
+### [worldbox-lore-adaptation](worldbox-lore-adaptation/)
+
+把小说、漫画、游戏等原作改编成 WorldBox / NML 模组时的作品约束和原作验收链。原作证据、游戏规则、实际行为、世界后果分开写；待核实项不当作已证实依据。
+Work rules and a canon acceptance chain for WorldBox / NML mods adapted from a novel, comic, game, or other source. Canon evidence, the game rule, actual behavior, and world consequences stay separate. Unverified items are not treated as proof.
+
+### [worldbox-game-design](worldbox-game-design/)
+
+设计与平衡 WorldBox / NML 模组的成长体系、战斗数值和势力机制。先读项目规格再改数，每条数值标明来源（原作、推演或适配）。离线结果标注为离线，不等于实机。
+Designs and balances progression, combat numbers, and faction mechanics in WorldBox / NML mods. Read the project spec before changing numbers, and label each value as canon, inference, or game adaptation. Offline results stay labeled offline, not in-game.
+
+### [worldbox-test-scenarios](worldbox-test-scenarios/)
+
+为 WorldBox / NML 模组布置可重复的实机测试场景。部署前关游戏，构建失败即停，只同步本包并只清匹配缓存；再用 `Player.log` 核对版本、异常、`missing text` 和贴图缺失。实机操作只在装有 WorldBox 的 Windows 桌面上进行。
+Sets up repeatable in-game test scenarios for WorldBox / NML mods. Close the game before deployment, stop on build failure, sync only this mod's packages, and clear only matching caches. Then check `Player.log` for version, exceptions, `missing text`, and missing textures. In-game work is on a Windows desktop where WorldBox is installed.
+
 ## 环境要求 / Requirements
 
 这些 skill 是给助手看的说明。安装它们不会顺便装上 WorldBox、NeoModLoader 或 .NET。
@@ -102,6 +127,8 @@ These skills are instructions for an assistant. Installing them does not install
   **ilspy-worldbox** needs the .NET SDK and `ilspycmd` (`dotnet tool install -g ilspycmd`). Decompile on the Windows PC where WorldBox is installed, against the assemblies from that install.
 - **worldbox-property-testing** 需要 .NET SDK 和 CsCheck。该 skill 写明：CsCheck 5.x 需要 .NET 10 或更高版本；`dotnet --version` 若是 .NET 8，改用 4.x，例如 `dotnet add package CsCheck --version 4.9.1`。
   **worldbox-property-testing** needs the .NET SDK and CsCheck. That skill states that CsCheck 5.x needs .NET 10 or newer; if `dotnet --version` is .NET 8, use 4.x, for example `dotnet add package CsCheck --version 4.9.1`.
+- **worldbox-test-scenarios** 的实机操作只在装有 WorldBox 的 Windows 桌面上进行，路径在当前机器上当场确认。
+  In-game work in **worldbox-test-scenarios** is only on a Windows desktop where WorldBox is installed. Paths are discovered on that machine.
 - 其余 skill 没有单独的安装工具。涉及实机、部署或游戏路径时，仍以装有 WorldBox 的环境为准。
   The other skills add no separate tool install. When a task needs the live game, deployment, or game paths, use a machine where WorldBox is installed.
 
@@ -115,8 +142,8 @@ Open a GitHub Issue for bugs and suggestions, and a pull request for changes. Do
 
 ## 更新记录 / Changelog
 
-[CHANGELOG.md](CHANGELOG.md) 中的 0.1.0（2026-12-13）是六个 skill 的首次公开发布。
-[CHANGELOG.md](CHANGELOG.md) records 0.1.0 (2026-12-13), the initial public release of the six skills.
+[CHANGELOG.md](CHANGELOG.md) 中的 0.2.0（2026-12-13）加入五个 skill。0.1.0 是最初六个 skill 的首次公开发布。
+[CHANGELOG.md](CHANGELOG.md) records 0.2.0 (2026-12-13), which adds five skills. 0.1.0 is the initial public release of the first six.
 
 ## 许可证 / License
 

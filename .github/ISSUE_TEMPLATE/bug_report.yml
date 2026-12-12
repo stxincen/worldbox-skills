@@ -18,6 +18,11 @@ body:
         - worldbox-pixel-art
         - worldbox-ui-design
         - worldbox-property-testing
+        - agent-rules-composer
+        - worldbox-ai-session-guard
+        - worldbox-lore-adaptation
+        - worldbox-game-design
+        - worldbox-test-scenarios
         - 仓库说明 / Repository docs
         - 不确定 / Not sure
     validations:

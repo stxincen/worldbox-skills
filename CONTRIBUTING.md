@@ -1,7 +1,7 @@
 # 参与贡献 / Contributing
 
-欢迎用中文或英文反馈和改动。六个 skill 各自独立，改一个不必牵动其余五个。
-Feedback and changes are welcome in Chinese or English. The six skills are independent; a change to one need not touch the others.
+欢迎用中文或英文反馈和改动。十一个 skill 各自独立，改一个不必牵动其余十个。
+Feedback and changes are welcome in Chinese or English. The eleven skills are independent; a change to one need not touch the others.
 
 ## 报告问题 / Report an issue
 
