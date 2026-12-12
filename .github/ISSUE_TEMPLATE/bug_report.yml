@@ -1,0 +1,63 @@
+name: 缺陷 / Bug report
+description: 某个 skill 的说明、脚本或安装方式和描述不一致。/ A skill's instructions, script, or install steps do not match what is described.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请用中文或英文填写。不要粘贴个人电脑路径、用户名、存档或未公开模组的内容；需要路径时用 `<game-root>` 这类占位符。
+        Write in Chinese or English. Do not paste personal machine paths, user names, save files, or unpublished mod content. Use a placeholder such as `<game-root>` when a path is needed.
+  - type: dropdown
+    id: skill
+    attributes:
+      label: 相关 skill / Skill
+      options:
+        - worldbox-mod-engineering
+        - worldbox-autotest
+        - ilspy-worldbox
+        - worldbox-pixel-art
+        - worldbox-ui-design
+        - worldbox-property-testing
+        - 仓库说明 / Repository docs
+        - 不确定 / Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: 所用工具 / Tool
+      options:
+        - Claude Code
+        - Codex
+        - Cursor
+        - 其它 / Other
+        - 与工具无关 / Not tool-specific
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为 / Expected
+      description: 按 skill 的说明，你认为应该发生什么。/ What the skill text led you to expect.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为 / What happened
+      description: 实际看到的结果。命令和输出请去掉私人路径。/ What you saw. Strip private paths from commands and output.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充 / Extra context
+      description: 可选。例如 WorldBox 或 NeoModLoader 的版本，以及你是只装了这一个 skill 还是装了多个。/ Optional. For example the WorldBox or NeoModLoader version, and whether you installed one skill or several.
+      render: markdown
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 确认 / Check
+      options:
+        - label: 我没有附上个人电脑路径、存档或私人项目内容。/ I did not include personal machine paths, save files, or private project content.
+          required: true
