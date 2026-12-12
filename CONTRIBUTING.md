@@ -1,7 +1,7 @@
 # 参与贡献 / Contributing
 
-欢迎用中文或英文反馈和改动。十一个 skill 各自独立，改一个不必牵动其余十个。
-Feedback and changes are welcome in Chinese or English. The eleven skills are independent; a change to one need not touch the others.
+欢迎用中文或英文反馈和改动。十六个 skill 各自独立，改一个不必牵动其余十五个。`agents/` 里是 `AGENTS.md` 模板和两个只读审查子代理，也在贡献范围内；改它们时同样保持通用，不要写入个人路径或私人项目内容。
+Feedback and changes are welcome in Chinese or English. The sixteen skills are independent; a change to one need not touch the others. `agents/` holds an `AGENTS.md` template and two read-only review subagents, and it is in scope too. Changes there stay generic, without personal paths or private project content.
 
 ## 报告问题 / Report an issue
 
@@ -24,8 +24,8 @@ Do not include personal machine paths, Windows user names, Steam library paths, 
 
 ## 提议改动 / Propose a change
 
-小改动可以直接开 Pull Request，并在说明里写清改了哪个 skill、为什么改。较大的行为变化可以先开 Issue 讨论。
-Small changes can be a pull request. Say which skill you changed and why. For a larger change in behavior, open an issue first.
+小改动可以直接开 Pull Request，并在说明里写清改了哪个 skill，或 `agents/` 里的哪个文件，以及为什么改。较大的行为变化可以先开 Issue 讨论。
+Small changes can be a pull request. Say which skill you changed, or which file under `agents/`, and why. For a larger change in behavior, open an issue first.
 
 改动应保持通用：
 

@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.3.0 — 2026-12-13
+
+新增五个 skill，每个自带 `SKILL.md`、双语 `README.md` 和 MIT `LICENSE`，并加入 `agents/` 目录：
+
+- `worldbox-harmony-patching` — 编写、修改和审查 Harmony 补丁
+- `worldbox-localization` — 本地化文件、Tooltip 登记和 `missing text`
+- `worldbox-save-compat` — 附属存档、旧档迁移和回档排查
+- `worldbox-performance` — 卡顿、帧尖刺和内存增长
+- `worldbox-release-packaging` — 可核对的发布包和版本说明
+- `agents/AGENTS.template.md` — 模组仓库的 `AGENTS.md` 模板
+- `agents/worldbox-patch-reviewer.md` — 只读 Harmony 补丁审查
+- `agents/worldbox-release-checker.md` — 只读发版前检查
+
+Added five skills, each with `SKILL.md`, a bilingual `README.md`, and an MIT `LICENSE`, plus an `agents/` directory:
+
+- `worldbox-harmony-patching` — write, change, and review Harmony patches
+- `worldbox-localization` — locale files, tooltip registration, and `missing text`
+- `worldbox-save-compat` — sidecar saves, old-save migration, and rollback investigation
+- `worldbox-performance` — lag, frame spikes, and memory growth
+- `worldbox-release-packaging` — verifiable release archives and release notes
+- `agents/AGENTS.template.md` — `AGENTS.md` template for a mod repository
+- `agents/worldbox-patch-reviewer.md` — read-only Harmony patch review
+- `agents/worldbox-release-checker.md` — read-only pre-release check
+
 ## 0.2.0 — 2026-12-13
 
 新增五个 skill，每个仍自带 `SKILL.md`、双语 `README.md` 和 MIT `LICENSE`：

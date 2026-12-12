@@ -23,6 +23,11 @@ body:
         - worldbox-lore-adaptation
         - worldbox-game-design
         - worldbox-test-scenarios
+        - worldbox-harmony-patching
+        - worldbox-localization
+        - worldbox-save-compat
+        - worldbox-performance
+        - worldbox-release-packaging
         - 仓库说明 / Repository docs
         - 不确定 / Not sure
     validations:

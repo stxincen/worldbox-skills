@@ -9,14 +9,14 @@ Not affiliated with the WorldBox developers or the NeoModLoader authors.
 
 ## 适合谁 / Who it is for
 
-用 AI 编程助手开发、修改、排查或准备发布 WorldBox 0.51 / NML 模组的作者。十一个 skill 各自独立，可以只装其中一个。其中 `agent-rules-composer` 不绑定 WorldBox，用来整理助手的长期规矩。
-Mod authors who use an AI coding assistant to develop, change, debug, or prepare a release of a WorldBox 0.51 / NML mod. The eleven skills are independent; install only the ones you need. `agent-rules-composer` is not tied to WorldBox; it curates long-term assistant rules.
+用 AI 编程助手开发、修改、排查或准备发布 WorldBox 0.51 / NML 模组的作者。十六个 skill 各自独立，可以只装其中一个。其中 `agent-rules-composer` 不绑定 WorldBox，用来整理助手的长期规矩。`agents/` 是项目规矩模板和只读审查说明，不是第十七个 skill。
+Mod authors who use an AI coding assistant to develop, change, debug, or prepare a release of a WorldBox 0.51 / NML mod. The sixteen skills are independent; install only the ones you need. `agent-rules-composer` is not tied to WorldBox; it curates long-term assistant rules. `agents/` is a project-rules template and read-only review notes, not a seventeenth skill.
 
 ## 安装 / Install
 
-每个 skill 是一个文件夹，里面直接放着 `SKILL.md`。把整个仓库放进一个 skill 目录，不会装上十一个 skill。装一个就复制那一个文件夹；全装就把下面十一个文件夹分别复制到工具的 skills 目录。复制完成后新开一个会话。在支持该用法的工具里，也可以用 `/<skill 名称>` 调用。
+每个 skill 是一个文件夹，里面直接放着 `SKILL.md`。把整个仓库放进一个 skill 目录，不会装上十六个 skill。装一个就复制那一个文件夹；全装就把下面十六个文件夹分别复制到工具的 skills 目录。`agents/` 不要复制进 skills 目录。复制完成后新开一个会话。在支持该用法的工具里，也可以用 `/<skill 名称>` 调用。
 
-Each skill is a folder with `SKILL.md` directly inside it. Putting this whole repository into one skill directory does not install eleven skills. Copy one folder to install one skill, or copy each of the eleven folders to install them all. Start a new session after copying. In tools that support it, you can also invoke `/<skill-name>`.
+Each skill is a folder with `SKILL.md` directly inside it. Putting this whole repository into one skill directory does not install sixteen skills. Copy one folder to install one skill, or copy each of the sixteen folders to install them all. Do not copy `agents/` into the skills directory. Start a new session after copying. In tools that support it, you can also invoke `/<skill-name>`.
 
 | 工具 / Tool | 项目级 / Project | 用户级 / User (Windows) | 用户级 / User (macOS, Linux) |
 | :--- | :--- | :--- | :--- |
@@ -36,12 +36,12 @@ mkdir -p ~/.claude/skills
 cp -R worldbox-skills/ilspy-worldbox ~/.claude/skills/
 ```
 
-安装全部十一个，并把目标目录换成上表中你的工具对应的路径 / Install all eleven, using your tool's directory from the table instead of `~/.claude/skills` when needed:
+安装全部十六个，并把目标目录换成上表中你的工具对应的路径 / Install all sixteen, using your tool's directory from the table instead of `~/.claude/skills` when needed:
 
 ```bash
 dest="${HOME}/.claude/skills"
 mkdir -p "${dest}"
-for name in worldbox-mod-engineering worldbox-autotest ilspy-worldbox worldbox-pixel-art worldbox-ui-design worldbox-property-testing agent-rules-composer worldbox-ai-session-guard worldbox-lore-adaptation worldbox-game-design worldbox-test-scenarios
+for name in worldbox-mod-engineering worldbox-autotest ilspy-worldbox worldbox-pixel-art worldbox-ui-design worldbox-property-testing agent-rules-composer worldbox-ai-session-guard worldbox-lore-adaptation worldbox-game-design worldbox-test-scenarios worldbox-harmony-patching worldbox-localization worldbox-save-compat worldbox-performance worldbox-release-packaging
 do
   cp -R "worldbox-skills/${name}" "${dest}/"
 done
@@ -116,6 +116,45 @@ Designs and balances progression, combat numbers, and faction mechanics in World
 为 WorldBox / NML 模组布置可重复的实机测试场景。部署前关游戏，构建失败即停，只同步本包并只清匹配缓存；再用 `Player.log` 核对版本、异常、`missing text` 和贴图缺失。实机操作只在装有 WorldBox 的 Windows 桌面上进行。
 Sets up repeatable in-game test scenarios for WorldBox / NML mods. Close the game before deployment, stop on build failure, sync only this mod's packages, and clear only matching caches. Then check `Player.log` for version, exceptions, `missing text`, and missing textures. In-game work is on a Windows desktop where WorldBox is installed.
 
+### [worldbox-harmony-patching](worldbox-harmony-patching/)
+
+在 WorldBox 0.51 / NML 模组中编写、修改和审查 Harmony 补丁。选择 Prefix、Postfix、Transpiler 或 Finalizer，逐个应用补丁类并隔离回调里的异常，再用日志和新建测试世界证明补丁生效。目标方法的真实签名先用 `ilspy-worldbox` 核对。
+Writes, changes, and reviews Harmony patches in WorldBox 0.51 / NML mods. Choose Prefix, Postfix, Transpiler, or Finalizer, apply patch classes one by one, isolate exceptions in callbacks, and prove the patch runs with logs and a new test world. Check the real target signature with `ilspy-worldbox` first.
+
+### [worldbox-localization](worldbox-localization/)
+
+处理 WorldBox 0.51 / NML 模组的本地化文件、Tooltip 登记和 `missing text`。本地化可以是按语言代码命名的 JSON，也可以在代码里登记；提示必须使用已登记的 Key，并按 `Player.log` 排查缺文案。
+Locale files, tooltip registration, and `missing text` for WorldBox 0.51 / NML mods. Locales can be JSON named by language code or registered from code. Tooltips must use registered keys, and missing text is traced in `Player.log`.
+
+### [worldbox-save-compat](worldbox-save-compat/)
+
+设计附属存档、迁移旧档和排查回档。使用带格式版本的分模块数据和临时文件替换的原子写入，并把回退模组与回退世界分开。存档兼容属于高风险改动。
+Sidecar saves, migrating old saves, and investigating rollbacks. Uses versioned module data and atomic writes with a temp file and replace, and keeps rolling back the mod separate from rolling back the world. Save compatibility is high-risk work.
+
+### [worldbox-performance](worldbox-performance/)
+
+排查和预防 WorldBox 0.51 / NML 模组的卡顿、帧尖刺和内存增长。先测量并定位阶段，再优化，并在同一场景里对比。避免每帧或每年的全局扫描。
+Investigates and prevents lag, frame spikes, and memory growth in WorldBox 0.51 / NML mods. Measure and locate the stage before optimizing, and compare in the same scenario. Avoid per-frame or per-year global scans.
+
+### [worldbox-release-packaging](worldbox-release-packaging/)
+
+把 WorldBox 0.51 / NML 模组打成可核对的发布包，并写版本说明。打包前核对版本、`author` 和 `description`，生成逐文件 SHA256，校验压缩包，并区分离线检查和实机验证。该 skill 里的示例 PowerShell 脚本没有经过完整测试。
+Builds a verifiable release archive of a WorldBox 0.51 / NML mod and writes release notes. Check versions, `author`, and `description` before packaging, write a per-file SHA256 manifest, verify the archive, and separate offline checks from in-game verification. The example PowerShell script in that skill has not been fully tested.
+
+## Agents
+
+[agents/README.md](agents/README.md) 提供模组仓库可用的 `AGENTS.md` 模板，以及两个只读审查子代理。它们负责调度和审查，具体做法以各 skill 为准。三个文件是：
+
+- [`agents/AGENTS.template.md`](agents/AGENTS.template.md) — 复制为模组仓库根目录的 `AGENTS.md`（Claude Code 项目也可复制为 `CLAUDE.md`）
+- [`agents/worldbox-patch-reviewer.md`](agents/worldbox-patch-reviewer.md) — 只读审查 Harmony 补丁
+- [`agents/worldbox-release-checker.md`](agents/worldbox-release-checker.md) — 只读发版前检查
+
+[agents/README.md](agents/README.md) is an `AGENTS.md` template for a mod repository and two read-only review subagents. They route and review work; the skills describe how to do it. The three files are:
+
+- [`agents/AGENTS.template.md`](agents/AGENTS.template.md) — copy to a mod repository root as `AGENTS.md` (Claude Code projects can also copy it as `CLAUDE.md`)
+- [`agents/worldbox-patch-reviewer.md`](agents/worldbox-patch-reviewer.md) — read-only Harmony patch review
+- [`agents/worldbox-release-checker.md`](agents/worldbox-release-checker.md) — read-only pre-release check
+
 ## 环境要求 / Requirements
 
 这些 skill 是给助手看的说明。安装它们不会顺便装上 WorldBox、NeoModLoader 或 .NET。
@@ -142,8 +181,8 @@ Open a GitHub Issue for bugs and suggestions, and a pull request for changes. Do
 
 ## 更新记录 / Changelog
 
-[CHANGELOG.md](CHANGELOG.md) 中的 0.2.0（2026-12-13）加入五个 skill。0.1.0 是最初六个 skill 的首次公开发布。
-[CHANGELOG.md](CHANGELOG.md) records 0.2.0 (2026-12-13), which adds five skills. 0.1.0 is the initial public release of the first six.
+[CHANGELOG.md](CHANGELOG.md) 中的 0.3.0（2026-12-13）加入五个 skill 和 `agents/`。0.2.0 再往前加入五个 skill。0.1.0 是最初六个 skill 的首次公开发布。
+[CHANGELOG.md](CHANGELOG.md) records 0.3.0 (2026-12-13), which adds five skills and `agents/`. 0.2.0 added five skills before that. 0.1.0 is the initial public release of the first six.
 
 ## 许可证 / License
 
